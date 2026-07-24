@@ -1,0 +1,601 @@
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║                                                                  ║
+  ║   ██████╗ ███████╗███████╗██████╗ ███████╗███████╗███████╗    ║
+  ║   ██╔══██╗██╔════╝██╔════╝██╔══██╗██╔════╝██╔════╝██╔════╝    ║
+  ║   ██║  ██║█████╗  █████╗  ██████╔╝█████╗  █████╗  ███████╗    ║
+  ║   ██║  ██║██╔══╝  ██╔══╝  ██╔══██╗██╔══╝  ██╔══╝  ╚════██║    ║
+  ║   ██████╔╝███████╗███████╗██║  ██║███████╗███████╗███████║    ║
+  ║   ╚═════╝ ╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝    ║
+  ║                                                                  ║
+  ║      --  AI TRẢ LỜI 100% · KHÔNG LỖI · TIN NHẮN CĂN GIỮA --   ║
+  ║                   AI by TrongNhan · Zalo 0946839113             ║
+  ╚══════════════════════════════════════════════════════════════════╝
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trung Tâm - TrongNhan</title>
+    <style>
+        /* ----- RESET & FONTS ----- */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: #0d1117;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #e6edf3;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 10px; }
+
+        /* ----- CONTAINER CHÍNH ----- */
+        .app {
+            width: 820px;
+            max-width: 98%;
+            height: 94vh;
+            background: #161b22;
+            border-radius: 28px;
+            border: 1px solid #30363d;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        /* ----- HEADER ----- */
+        .header {
+            background: #0d1117;
+            padding: 14px 24px;
+            border-bottom: 1px solid #21262d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .header h1 {
+            color: #58a6ff;
+            font-weight: 500;
+            font-size: 22px;
+        }
+        .header .info {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header .info span { color: #8b949e; font-size: 13px; }
+        .header .info a {
+            color: #58a6ff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .header .info a:hover { text-decoration: underline; }
+
+        /* ----- KHU VỰC TIN NHẮN (CĂN GIỮA) ----- */
+        #messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #0d1117;
+        }
+        .msg {
+            max-width: 80%;
+            padding: 12px 20px;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 15px;
+            word-wrap: break-word;
+            animation: fadeIn 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            align-self: center;          /* CĂN GIỮA HÀNG NGANG */
+            text-align: center;          /* CĂN GIỮA NỘI DUNG BÊN TRONG */
+        }
+        /* Màu sắc vẫn phân biệt user và AI nhưng đều căn giữa */
+        .msg.user {
+            background: #1f3a6a;
+            color: #c9d9f0;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+        }
+        .msg.ai {
+            background: #21262d;
+            color: #e6edf3;
+            border-left: 3px solid #58a6ff;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+        }
+        .msg.error {
+            background: #3d1a1a;
+            color: #f0888a;
+            border-left: 3px solid #da3633;
+            border-radius: 18px;
+        }
+        .msg.info {
+            background: #1a2a3a;
+            color: #8ab4f8;
+            border-left: 3px solid #58a6ff;
+            border-radius: 18px;
+        }
+
+        /* ----- DẤU HIỆU ĐANG SUY NGHĨ (CĂN GIỮA) ----- */
+        .typing-indicator {
+            align-self: center;
+            background: #1c2128;
+            color: #8b949e;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            border: 1px dashed #30363d;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .typing-indicator .dot {
+            width: 8px;
+            height: 8px;
+            background: #58a6ff;
+            border-radius: 50%;
+            display: inline-block;
+            animation: blink 1.2s infinite;
+        }
+        .typing-indicator .dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator .dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink { 0%,60%,100%{opacity:0.2;} 30%{opacity:1;} }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+        /* ----- KHU NHẬP LIỆU ----- */
+        .input-area {
+            padding: 12px 20px;
+            background: #0d1117;
+            border-top: 1px solid #21262d;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .input-area .input-wrapper {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 30px;
+            padding: 2px 2px 2px 18px;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .input-area .input-wrapper:focus-within {
+            border-color: #58a6ff;
+            box-shadow: 0 0 0 3px rgba(88,166,255,0.15);
+        }
+        .input-area .input-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f0f6fc;
+            font-size: 15px;
+            padding: 10px 0;
+            min-width: 80px;
+        }
+        .input-area .input-wrapper input::placeholder { color: #8b949e; }
+        .input-area .input-wrapper button {
+            background: #238636;
+            border: none;
+            border-radius: 30px;
+            padding: 8px 22px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        .input-area .input-wrapper button:hover { background: #2ea043; }
+        .input-area .input-wrapper button:disabled { opacity: 0.5; cursor: default; }
+
+        .input-area .toolbar {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .input-area .toolbar button {
+            background: transparent;
+            border: 1px solid #30363d;
+            border-radius: 20px;
+            color: #8b949e;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.1s;
+            white-space: nowrap;
+        }
+        .input-area .toolbar button:hover {
+            border-color: #58a6ff;
+            color: #58a6ff;
+        }
+        .input-area .toolbar .clear-btn {
+            border-color: #4a2a2a;
+            color: #aa6a6a;
+        }
+        .input-area .toolbar .clear-btn:hover {
+            border-color: #da3633;
+            color: #f0888a;
+        }
+
+        /* ----- NÚT ZALO FLOATING (giữ nguyên) ----- */
+        .float-zalo {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            background: #0068ff;
+            color: #fff;
+            border-radius: 50px;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(0,104,255,0.4);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .float-zalo:hover {
+            transform: scale(1.05);
+            background: #0050cc;
+            box-shadow: 0 6px 28px rgba(0,104,255,0.6);
+        }
+        .float-zalo svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 640px) {
+            .app { height: 96vh; border-radius: 16px; }
+            .header h1 { font-size: 18px; }
+            .msg { max-width: 92%; font-size: 14px; padding: 10px 14px; }
+            .float-zalo { padding: 8px 14px; font-size: 13px; bottom: 16px; right: 16px; }
+            .float-zalo svg { width: 22px; height: 22px; }
+            .input-area .input-wrapper { padding-left: 12px; }
+            .input-area .input-wrapper input { font-size: 14px; padding: 8px 0; }
+            .input-area .input-wrapper button { padding: 6px 14px; font-size: 13px; }
+            .header { padding: 10px 14px; }
+            #messages { padding: 12px 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🧠 AI Trung Tâm</h1>
+            <div class="info">
+                <span>🤖 by <strong style="color:#58a6ff;">TrongNhan</strong></span>
+                <a href="https://zalo.me/0946839113" target="_blank">📱 Zalo 0946839113</a>
+            </div>
+        </div>
+
+        <!-- KHU VỰC TIN NHẮN -->
+        <div id="messages"></div>
+
+        <!-- KHU NHẬP LIỆU -->
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input id="input" type="text" placeholder="Hỏi bất cứ điều gì... (lệnh: @weather, @calc, @translate)" autofocus>
+                <button id="sendBtn">Gửi</button>
+            </div>
+            <div class="toolbar">
+                <button id="weatherBtn" title="Thời tiết">🌤️</button>
+                <button id="calcBtn" title="Tính toán">🧮</button>
+                <button id="translateBtn" title="Dịch sang Việt">🌍</button>
+                <button class="clear-btn" id="clearBtn" title="Xóa chat">🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NÚT ZALO FLOATING -->
+    <a href="https://zalo.me/0946839113" target="_blank" class="float-zalo" title="Nhắn tin qua Zalo">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+            <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
+            <circle cx="12" cy="12" r="2"/>
+        </svg>
+        <span>Inbox Zalo</span>
+    </a>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ----- DOM -----
+            const messages = document.getElementById('messages');
+            const input = document.getElementById('input');
+            const sendBtn = document.getElementById('sendBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const weatherBtn = document.getElementById('weatherBtn');
+            const calcBtn = document.getElementById('calcBtn');
+            const translateBtn = document.getElementById('translateBtn');
+
+            let isProcessing = false;
+
+            // ----- HÀM HIỂN THỊ -----
+            function addMessage(text, sender, isHtml = false) {
+                const div = document.createElement('div');
+                div.className = 'msg ' + sender;
+                if (isHtml) {
+                    div.innerHTML = text;
+                } else {
+                    div.textContent = text;
+                }
+                messages.appendChild(div);
+                messages.scrollTop = messages.scrollHeight;
+                return div;
+            }
+
+            function showTyping() {
+                const div = document.createElement('div');
+                div.className = 'typing-indicator';
+                div.id = 'typingIndicator';
+                div.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span> Đang suy nghĩ...';
+                messages.appendChild(div);
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            function removeTyping() {
+                const el = document.getElementById('typingIndicator');
+                if (el) el.remove();
+            }
+
+            function showError(text) {
+                addMessage('❌ ' + text, 'error');
+            }
+
+            function showInfo(text) {
+                addMessage('ℹ️ ' + text, 'info');
+            }
+
+            // ----- TIỆN ÍCH (KHÔNG API) -----
+            async function getWeather(city) {
+                try {
+                    const url = `https://wttr.in/${encodeURIComponent(city)}?format=%C+%t+%w&lang=vi`;
+                    const resp = await fetch(url, { signal: AbortSignal.timeout(8000) });
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                    const text = await resp.text();
+                    return text.trim() || 'Không có dữ liệu.';
+                } catch (e) {
+                    if (e.name === 'TimeoutError') return 'Quá thời gian kết nối.';
+                    return 'Lỗi: ' + e.message;
+                }
+            }
+
+            function safeCalc(expr) {
+                if (!/^[\d+\-*/().%\s]+$/.test(expr)) {
+                    return 'Biểu thức không hợp lệ (chỉ số và phép toán).';
+                }
+                try {
+                    const result = Function('"use strict"; return (' + expr + ')')();
+                    if (typeof result === 'number' && isFinite(result)) {
+                        return String(result);
+                    }
+                    return 'Kết quả không hợp lệ.';
+                } catch (e) {
+                    return 'Lỗi tính toán: ' + e.message;
+                }
+            }
+
+            async function translateToVietnamese(text) {
+                try {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=vi&dt=t&q=${encodeURIComponent(text)}`;
+                    const resp = await fetch(url, { signal: AbortSignal.timeout(8000) });
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                    const data = await resp.json();
+                    let result = '';
+                    if (Array.isArray(data) && data.length > 0 && Array.isArray(data[0])) {
+                        for (const part of data[0]) {
+                            if (Array.isArray(part) && part.length > 0) {
+                                result += part[0];
+                            }
+                        }
+                    }
+                    return result || 'Không dịch được.';
+                } catch (e) {
+                    if (e.name === 'TimeoutError') return 'Quá thời gian dịch.';
+                    return 'Lỗi dịch: ' + e.message;
+                }
+            }
+
+            // ----- AI CỤC BỘ (LUÔN CÓ PHẢN HỒI) -----
+            function localAI(userMessage) {
+                const msg = userMessage.toLowerCase().trim();
+
+                // Các mẫu câu hỏi thường gặp
+                if (msg.includes('xin chào') || msg.includes('chào') || msg.includes('hello') || msg.includes('hi')) {
+                    return '👋 Xin chào! Tôi là AI Trung Tâm của TrongNhan. Tôi luôn sẵn sàng trả lời mọi câu hỏi.';
+                }
+                if (msg.includes('cảm ơn') || msg.includes('thanks') || msg.includes('cám ơn')) {
+                    return '😊 Không có gì! Nếu cần thêm, cứ hỏi nhé.';
+                }
+                if (msg.includes('tạm biệt') || msg.includes('bye') || msg.includes('goodbye')) {
+                    return '👋 Tạm biệt! Chúc bạn một ngày tốt lành!';
+                }
+                if (msg.includes('bạn tên') || msg.includes('tên bạn') || msg.includes('ai là')) {
+                    return '🤖 Tôi là AI Trung Tâm, được tạo bởi TrongNhan. Tôi có thể trả lời mọi thắc mắc.';
+                }
+                if (msg.includes('bạn làm được gì') || msg.includes('chức năng') || msg.includes('giúp gì')) {
+                    return '🔧 Tôi có thể:\n- Trò chuyện thông thường.\n- Tư vấn game, phim, sách.\n- Dùng lệnh @weather [thành phố] xem thời tiết.\n- Dùng @calc [biểu thức] tính toán.\n- Dùng @translate [văn bản] dịch sang tiếng Việt.\n- Hỏi đáp kiến thức tổng hợp.';
+                }
+                if (msg.includes('game') || msg.includes('chơi game') || msg.includes('tư vấn game')) {
+                    return '🎮 Một số game hay: Valorant (FPS), League of Legends (MOBA), GTA V (thế giới mở), Minecraft (sandbox), Stardew Valley (mô phỏng). Bạn thích thể loại nào?';
+                }
+                if (msg.includes('phim') || msg.includes('xem phim') || msg.includes('phim hay')) {
+                    return '🎬 Một số phim nổi bật: The Shawshank Redemption, Inception, The Dark Knight, Parasite, Spider-Man: No Way Home. Bạn muốn gợi ý theo thể loại?';
+                }
+                if (msg.includes('sách') || msg.includes('đọc sách') || msg.includes('cuốn sách')) {
+                    return '📚 Sách hay: "Nhà giả kim" (Paulo Coelho), "Đắc nhân tâm" (Dale Carnegie), "Sapiens" (Yuval Harari). Bạn muốn đọc loại nào?';
+                }
+                if (msg.includes('thời tiết') && !msg.includes('@weather')) {
+                    return '🌤️ Để xem thời tiết, dùng lệnh @weather [tên thành phố]. Ví dụ: @weather Hà Nội';
+                }
+                if (msg.includes('tính') && (msg.includes('+') || msg.includes('-') || msg.includes('*') || msg.includes('/'))) {
+                    const match = msg.match(/[\d+\-*/().%\s]+/);
+                    if (match) {
+                        const expr = match[0];
+                        const result = safeCalc(expr);
+                        return `🧮 Kết quả: ${expr} = ${result}`;
+                    }
+                    return '🧮 Hãy dùng lệnh @calc [biểu thức]. Ví dụ: @calc 2+3*4';
+                }
+                if (msg.includes('dịch') || msg.includes('translate')) {
+                    return '🌍 Để dịch, dùng lệnh @translate [văn bản]. Ví dụ: @translate hello world';
+                }
+                if (msg.includes('lỗi') || msg.includes('hỏng') || msg.includes('không chạy')) {
+                    return '🛠️ Xin lỗi bạn gặp lỗi. Vui lòng inbox Zalo 0946839113 (nút góc phải) để được hỗ trợ nhanh nhất.';
+                }
+                if (msg.includes('nhạc') || msg.includes('bài hát') || msg.includes('zing')) {
+                    return '🎵 Bạn có thể nghe nhạc trên Zing MP3, Spotify, hay YouTube. Bạn thích thể loại nhạc nào?';
+                }
+
+                // Câu trả lời mặc định (đảm bảo 100% có phản hồi)
+                return '🤔 Cảm ơn bạn đã hỏi. Tôi chưa có sẵn câu trả lời chính xác cho câu hỏi này, nhưng tôi có thể giúp bạn với các lệnh @weather, @calc, @translate hoặc các câu hỏi về game, phim, sách. Bạn có thể hỏi cụ thể hơn nhé!';
+            }
+
+            // ----- XỬ LÝ TIN NHẮN (KHÔNG BAO GIỜ LỖI) -----
+            async function handleMessage(text) {
+                const lower = text.toLowerCase().trim();
+
+                try {
+                    // Lệnh @weather
+                    if (lower.startsWith('@weather ')) {
+                        const city = text.substring(9).trim();
+                        if (!city) { showError('Vui lòng nhập tên thành phố.'); return; }
+                        showInfo('Đang lấy thời tiết cho ' + city + '...');
+                        const result = await getWeather(city);
+                        addMessage('🌤️ Thời tiết ' + city + ':\n' + result, 'ai');
+                        return;
+                    }
+
+                    // Lệnh @calc
+                    if (lower.startsWith('@calc ')) {
+                        const expr = text.substring(6).trim();
+                        if (!expr) { showError('Nhập biểu thức tính.'); return; }
+                        const result = safeCalc(expr);
+                        addMessage('🧮 Kết quả: ' + result, 'ai');
+                        return;
+                    }
+
+                    // Lệnh @translate
+                    if (lower.startsWith('@translate ')) {
+                        const content = text.substring(11).trim();
+                        if (!content) { showError('Nhập văn bản cần dịch.'); return; }
+                        showInfo('Đang dịch sang tiếng Việt...');
+                        const result = await translateToVietnamese(content);
+                        addMessage('🌍 Dịch sang Việt:\n' + result, 'ai');
+                        return;
+                    }
+
+                    // AI cục bộ (luôn trả lời)
+                    showTyping();
+                    await new Promise(resolve => setTimeout(resolve, 400 + Math.random() * 600));
+                    const reply = localAI(text);
+                    removeTyping();
+                    addMessage(reply, 'ai');
+
+                } catch (error) {
+                    // Bắt mọi lỗi không mong muốn, đảm bảo không crash
+                    removeTyping();
+                    showError('Lỗi hệ thống: ' + error.message);
+                    // Vẫn trả lời dự phòng
+                    addMessage('🔄 Tôi đã gặp sự cố, nhưng tôi vẫn ở đây. Bạn có thể thử lại hoặc inbox Zalo để được hỗ trợ.', 'ai');
+                }
+            }
+
+            // ----- GỬI TIN NHẮN -----
+            async function sendMessage() {
+                const text = input.value.trim();
+                if (!text || isProcessing) return;
+                input.value = '';
+                addMessage(text, 'user');
+                sendBtn.disabled = true;
+                isProcessing = true;
+
+                try {
+                    await handleMessage(text);
+                } catch (e) {
+                    // Lỗi cực kỳ hiếm, vẫn xử lý
+                    removeTyping();
+                    showError('Lỗi không xác định: ' + e.message);
+                } finally {
+                    sendBtn.disabled = false;
+                    isProcessing = false;
+                    input.focus();
+                }
+            }
+
+            // ----- SỰ KIỆN -----
+            input.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
+            sendBtn.addEventListener('click', sendMessage);
+
+            clearBtn.addEventListener('click', () => {
+                if (confirm('Xóa toàn bộ tin nhắn?')) {
+                    messages.innerHTML = '';
+                    addMessage('🧹 Đã xóa lịch sử.', 'ai');
+                }
+            });
+
+            weatherBtn.addEventListener('click', () => {
+                const city = prompt('Nhập tên thành phố:');
+                if (city) { input.value = '@weather ' + city; input.focus(); }
+            });
+            calcBtn.addEventListener('click', () => {
+                const expr = prompt('Nhập biểu thức (ví dụ: 2+3*4):');
+                if (expr) { input.value = '@calc ' + expr; input.focus(); }
+            });
+            translateBtn.addEventListener('click', () => {
+                const text = prompt('Nhập văn bản cần dịch sang Việt:');
+                if (text) { input.value = '@translate ' + text; input.focus(); }
+            });
+
+            // ----- KHỞI ĐỘNG -----
+            window.onload = () => {
+                addMessage('👋 Chào mừng đến với AI Trung Tâm – trả lời 100%, tin nhắn được căn giữa.', 'ai');
+                addMessage('📌 Tôi là AI cục bộ, không cần API key. Dùng lệnh @weather, @calc, @translate.', 'ai');
+                addMessage('📱 Cần hỗ trợ? Bấm nút Zalo góc phải.', 'ai');
+                input.focus();
+            };
+
+            // Bẫy lỗi toàn cục để trang không bị treo
+            window.addEventListener('error', (e) => {
+                console.error('Lỗi toàn cục:', e.message);
+                // Không hiển thị alert, chỉ log
+            });
+            window.addEventListener('unhandledrejection', (e) => {
+                console.error('Rejection:', e.reason);
+                showError('Lỗi nền: ' + (e.reason?.message || e.reason));
+            });
+        })();
+    </script>
+</body>
+</html>
